@@ -862,7 +862,7 @@ else:
 
 # 👇 VISIBLE GAP: 15 empty HTML line breaks rendered as real elements
 if _model_id:
-    st.sidebar.markdown("<br>" * 8, unsafe_allow_html=True)
+    st.sidebar.markdown("<br>" * 2, unsafe_allow_html=True)
 
     st.sidebar.markdown(
         f"""
