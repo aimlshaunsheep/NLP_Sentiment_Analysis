@@ -74,7 +74,6 @@ st.markdown("""
 
     /* ============================================================
        SIDEBAR: one big blue glass box with flex layout
-       Top content flows naturally, model box is pinned to bottom
        ============================================================ */
     [data-testid="stSidebar"] {
         background: transparent !important;
@@ -83,7 +82,6 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* The inner block is the glass panel + a full-height flex column */
     [data-testid="stSidebar"] > div:first-child {
         background: linear-gradient(135deg,
                     rgba(56, 130, 246, 0.28),
@@ -172,11 +170,10 @@ st.markdown("""
     }
 
     /* ============================================================
-       Pin the model box to the bottom with a large space above it
+       Pin the model block to the bottom of the sidebar
        ============================================================ */
     [data-testid="stSidebar"] > div:first-child > div:has(.model-bottom-pin) {
         margin-top: auto !important;
-        padding-top: 60px !important;   /* 👈 large gap above the model box */
     }
 
     /* Inline model info block — pinned bottom-left */
@@ -863,9 +860,10 @@ else:
     _model_id = None
     _model_desc = None
 
-# Model info block — wrapped with a marker so CSS can push its parent
-# block to the bottom of the sidebar using `margin-top: auto`
+# 👇 VISIBLE GAP: 15 empty HTML line breaks rendered as real elements
 if _model_id:
+    st.sidebar.markdown("<br>" * 8, unsafe_allow_html=True)
+
     st.sidebar.markdown(
         f"""
         <div class="model-bottom-pin">
