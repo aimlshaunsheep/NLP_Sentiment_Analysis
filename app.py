@@ -520,8 +520,11 @@ def load_summarizer():
         with torch.device("meta"):
             model = AutoModelForSeq2SeqLM.from_config(config)
         model = model.to_empty(device="cpu")
-        # Load checkpoint — use_safetensors removed so it falls back to .bin
-        loaded = AutoModelForSeq2SeqLM.from_pretrained(SUMMARIZER_MODEL_ID)
+        # Load checkpoint in bfloat16 to halve RAM usage
+        loaded = AutoModelForSeq2SeqLM.from_pretrained(
+            SUMMARIZER_MODEL_ID,
+            torch_dtype=torch.bfloat16,
+        )
         real_state_dict = {}
         for k, v in loaded.state_dict().items():
             if v.is_meta:
@@ -530,6 +533,8 @@ def load_summarizer():
                 real_state_dict[k] = v
         del loaded
         model.load_state_dict(real_state_dict, strict=True)
+        # Cast entire model to bfloat16 so generation uses half the memory
+        model = model.to(torch.bfloat16)
         model.eval()
         with torch.inference_mode():
             _ = model.generate(
