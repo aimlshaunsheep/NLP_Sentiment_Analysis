@@ -520,9 +520,8 @@ def load_summarizer():
         with torch.device("meta"):
             model = AutoModelForSeq2SeqLM.from_config(config)
         model = model.to_empty(device="cpu")
-        loaded = AutoModelForSeq2SeqLM.from_pretrained(
-            SUMMARIZER_MODEL_ID, use_safetensors=True,
-        )
+        # Load checkpoint — use_safetensors removed so it falls back to .bin
+        loaded = AutoModelForSeq2SeqLM.from_pretrained(SUMMARIZER_MODEL_ID)
         real_state_dict = {}
         for k, v in loaded.state_dict().items():
             if v.is_meta:
