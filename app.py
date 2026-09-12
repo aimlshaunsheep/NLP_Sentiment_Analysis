@@ -172,12 +172,11 @@ st.markdown("""
     }
 
     /* ============================================================
-       Pin the model box to the bottom:
-       target the markdown block that contains the model-inline-box
-       using :has(), so we don't accidentally push other widgets
+       Pin the model box to the bottom with a large space above it
        ============================================================ */
     [data-testid="stSidebar"] > div:first-child > div:has(.model-bottom-pin) {
         margin-top: auto !important;
+        padding-top: 60px !important;   /* 👈 large gap above the model box */
     }
 
     /* Inline model info block — pinned bottom-left */
@@ -533,7 +532,6 @@ def load_summarizer():
                 real_state_dict[k] = v
         del loaded
         model.load_state_dict(real_state_dict, strict=True)
-        # Cast entire model to bfloat16 so generation uses half the memory
         model = model.to(torch.bfloat16)
         model.eval()
         with torch.inference_mode():
